@@ -1,0 +1,27 @@
+#!/bin/bash
+ 
+### Allocation of resources
+#SBATCH --job-name=reproduce_noise_scaling
+#SBATCH --gres=gpu:1
+#SBATCH --cpus-per-task=20
+#SBATCH --time=168:00:00
+#SBATCH --error=job.%J.err
+#SBATCH --output=job.%J.out
+#----
+#SBATCH --partition=gpu
+ 
+module load conda
+ 
+conda activate basevenv # exchange with your environment
+
+python main.py --config_name configs/noise_scaling/revs_m_b_n_pt_noise_05.yaml --mode pretrain
+python main.py --config_name configs/noise_scaling/revs_m_b_n_ft_noise_05.yaml --mode finetune
+
+python main.py --config_name configs/noise_scaling/revs_m_b_n_pt_noise_1.yaml --mode pretrain
+python main.py --config_name configs/noise_scaling/revs_m_b_n_ft_noise_1.yaml --mode finetune
+
+python main.py --config_name configs/noise_scaling/revs_m_b_n_pt_noise_15.yaml --mode pretrain
+python main.py --config_name configs/noise_scaling/revs_m_b_n_ft_noise_15.yaml --mode finetune
+
+python main.py --config_name configs/noise_scaling/revs_m_b_n_pt_noise_2.yaml --mode pretrain
+python main.py --config_name configs/noise_scaling/revs_m_b_n_ft_noise_2.yaml --mode finetune

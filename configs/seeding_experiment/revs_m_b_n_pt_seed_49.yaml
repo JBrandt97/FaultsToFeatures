@@ -1,0 +1,87 @@
+experiment:
+  name: revs_m_b_n_pt_seed_49
+  folder_path: models/
+  model_saving_mod: 50
+  tensorboard_logging: true
+  device: cuda
+  seed: 49
+data:
+  train_path: datasets/REVS_Program_Vehicle_Dynamics_Database/2013_Montery_Motorsports_Reunion
+  train_ratio: 0.9
+  batchsize: 4096
+  columns_to_standardize:
+  - engineSpeed
+  - handwheelAngle
+  - throttle
+  - brake
+  - axCG
+  - ayCG
+  - yawRate
+  - chassisAccelFL
+  - chassisAccelFR
+  - chassisAccelRL
+  - chassisAccelRR
+  columns_to_drop:
+  - sideSlip
+  - vxCG
+  - vyCG
+  - time
+  - longitude
+  - latitude
+  sequence_length: 20
+  threshold: true
+  threshold_value: 1.0
+  threshold_column: vxCG
+  target: null
+  scaling: true
+backbone:
+  model_name: TransformerBackbone
+  model_params:
+    feat_dim: 11
+    seq_len: 20
+    d_model: 512
+    n_heads: 16
+    num_layers: 4
+    dim_feedforward: 2048
+    est_head_dim: 512
+    output_size: 220
+    dropout_rate: 0.0
+    dropout_rate_est: 0.0
+    torch_imp: false
+    activation: gelu
+    norm: batchnorm
+    skipconnections: true
+    output_act: true
+head:
+  model_name: MHProjectorMlpSmall
+  model_params:
+    input_size: 10240
+    hidden_layer: 512
+    dropout: 0.0
+    output_size: 220
+    num_heads: 1
+optimization:
+  epochs: 600
+  initial_lr: 3.604e-05
+  peak_lr: 0.00066039
+  min_lr: 6.3811e-05
+  weight_decay: 0.0
+  warmup_div: 20
+  grad_clipping: 1.0
+  beta1: 0.96075
+  beta2: 0.96127
+masking:
+  masking_ratio: 0.1
+  mean_mask_length: 20
+  masks:
+  - mean
+  - bias
+  - noise
+  bias_bounds:
+  - -3
+  - 3
+  noise_level: 1.0
+  multi_task_weights:
+  - 1
+  - 1
+  - 1

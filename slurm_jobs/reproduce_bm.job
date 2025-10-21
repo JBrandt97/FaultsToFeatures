@@ -1,0 +1,28 @@
+#!/bin/bash
+ 
+### Allocation of resources
+#SBATCH --job-name=reproduce_bm
+#SBATCH --gres=gpu:1
+#SBATCH --cpus-per-task=20
+#SBATCH --time=168:00:00
+#SBATCH --error=job.%J.err
+#SBATCH --output=job.%J.out
+#----
+#SBATCH --partition=gpu
+ 
+module load conda
+ 
+conda activate basevenv # exchange with your environment
+
+#BM
+# Finetune commands for all seeded configurations
+python main.py --config_name configs/seeding_experiment/revs_benchmark_seed_42.yaml --mode finetune
+python main.py --config_name configs/seeding_experiment/revs_benchmark_seed_43.yaml --mode finetune
+python main.py --config_name configs/seeding_experiment/revs_benchmark_seed_44.yaml --mode finetune
+python main.py --config_name configs/seeding_experiment/revs_benchmark_seed_45.yaml --mode finetune
+python main.py --config_name configs/seeding_experiment/revs_benchmark_seed_46.yaml --mode finetune
+python main.py --config_name configs/seeding_experiment/revs_benchmark_seed_47.yaml --mode finetune
+python main.py --config_name configs/seeding_experiment/revs_benchmark_seed_48.yaml --mode finetune
+python main.py --config_name configs/seeding_experiment/revs_benchmark_seed_49.yaml --mode finetune
+python main.py --config_name configs/seeding_experiment/revs_benchmark_seed_50.yaml --mode finetune
+python main.py --config_name configs/seeding_experiment/revs_benchmark_seed_51.yaml --mode finetune

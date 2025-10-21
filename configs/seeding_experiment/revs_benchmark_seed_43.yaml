@@ -1,0 +1,59 @@
+experiment:
+  name: revs_benchmark_seed_43
+  folder_path: models/
+  model_saving_mod: 10
+  tensorboard_logging: true
+  device: cuda
+  seed: 43
+data:
+  train_path: datasets/REVS_Program_Vehicle_Dynamics_Database/2013_Montery_Motorsports_Reunion
+  train_ratio: 0.9
+  batchsize: 4096
+  columns_to_standardize:
+  - engineSpeed
+  - handwheelAngle
+  - throttle
+  - brake
+  - axCG
+  - ayCG
+  - yawRate
+  - chassisAccelFL
+  - chassisAccelFR
+  - chassisAccelRL
+  - chassisAccelRR
+  columns_to_drop:
+  - sideSlip
+  - vxCG
+  - vyCG
+  - time
+  - longitude
+  - latitude
+  sequence_length: 20
+  threshold: true
+  threshold_value: 1.0
+  threshold_column: vxCG
+  target: vyCG
+  scaling: true
+pretrained_backbone:
+  pretrained_model_path: null
+  pretrain_config_path: configs/seeding_experiment/revs_benchmark_pt_seed_43.yaml
+head:
+  model_name: FinetuneHeadMlp
+  model_params:
+    input_size: 10240
+    est_head_dim_1: 256
+    est_head_dim_2: 64
+    est_head_dropout_1: 0.32
+    est_head_dropout_2: 0.14
+    output_size: 1
+optimization:
+  epochs: 50
+  initial_lr: 8.6013e-05
+  peak_lr: 0.0004233
+  min_lr: 1.987e-05
+  weight_decay: 0.001
+  warmup_div: 10
+  grad_clipping: 3.0
+  beta_1: 0.81596
+  beta_2: 0.96962
+  freeze: false

@@ -1,0 +1,82 @@
+experiment:
+  name: pt_beipm
+  folder_path: models/
+  model_saving_mod: 50
+  tensorboard_logging: true
+  device: cuda
+  seed: 42
+data:
+  train_path: datasets/BeijingPM10Quality_csvs/Train
+  train_ratio: 0.9
+  batchsize: 128
+  columns_to_standardize:
+  - SO2
+  - NO2
+  - CO
+  - O3
+  - TEMP
+  - PRES
+  - DEWP
+  - RAIN
+  - WSPM
+  columns_to_drop:
+  - timestamp
+  - PM10
+  sequence_length: 24
+  threshold: false
+  threshold_value: 1.0
+  threshold_column: vxCG
+  target: null
+  scaling: true
+  pre_sequenced: true
+backbone:
+  model_name: TransformerBackbone
+  model_params:
+    feat_dim: 9
+    seq_len: 24
+    d_model: 128
+    n_heads: 8
+    num_layers: 2
+    dim_feedforward: 512
+    est_head_dim: 256
+    output_size: 216
+    dropout_rate: 0.04
+    dropout_rate_est: 0.0
+    torch_imp: false
+    activation: gelu
+    norm: batchnorm
+    skipconnections: true
+    output_act: true
+head:
+  model_name: MHProjectorMlpSmall
+  model_params:
+    input_size: 3072 #seq_len * d_model
+    hidden_layer: 512
+    dropout: 0.0
+    output_size: 216 #seq_len * feat_dim
+    num_heads: 1
+optimization:
+  epochs: 600
+  initial_lr: 3.604e-05
+  peak_lr: 0.00066039
+  min_lr: 6.3811e-05
+  weight_decay: 0.0
+  warmup_div: 20
+  grad_clipping: 1.0
+  beta1: 0.96075
+  beta2: 0.96127
+masking:
+  masking_ratio: 0.14
+  mean_mask_length: 24
+  masks:
+  - mean
+  - bias
+  - noise
+  bias_bounds:
+  - -3
+  - 3
+  noise_level: 1.0
+  multi_task_weights:
+  - 1
+  - 1
+  - 1

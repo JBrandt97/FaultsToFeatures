@@ -1,0 +1,59 @@
+experiment:
+  name: ft_config_explained #name of the experiment
+  folder_path: models/ #path to save the model checkpoints
+  model_saving_mod: 10 #save the model every 10 epochs
+  tensorboard_logging: true #enable tensorboard logging
+  device: mps #device to use for training (mps, cuda, cpu)
+  seed: 52 #random seed for reproducibility
+data:
+  train_path: datasets/REVS_Program_Vehicle_Dynamics_Database/2013_Montery_Motorsports_Reunion #path to the training data
+  train_ratio: 0.9 #ratio of the data to use for training (0.9 means 90% for training and 10% for validation)
+  batchsize: 4096 #batch size for training
+  columns_to_standardize: #list of columns to standardize
+  - engineSpeed
+  - handwheelAngle
+  - throttle
+  - brake
+  - axCG
+  - ayCG
+  - yawRate
+  - chassisAccelFL
+  - chassisAccelFR
+  - chassisAccelRL
+  - chassisAccelRR
+  columns_to_drop: #list of columns to drop from X
+  - sideSlip
+  - vxCG
+  - vyCG
+  - time
+  - longitude
+  - latitude
+  sequence_length: 20 #length of the input sequence
+  threshold: true #whether to apply a threshold to the data
+  threshold_value: 1.0 #value for the threshold
+  threshold_column: vxCG #column to apply the threshold on (remove rows with vxCG < threshold_value)
+  target: vyCG #target variable for the model (vyCG)
+  scaling: true #whether to apply scaling to X
+pretrained_backbone:
+  pretrained_model_path: models/pt_config_explained/model_checkpoints/pretrain_10_epochs #path to the pretrained backbone model
+  pretrain_config_path: configs/pt_config_explained.yaml #path to the pretrained backbone config file
+head:
+  model_name: FinetuneHeadMlp #name of the head model architecture
+  model_params: #parameters for the head model
+    input_size: 10240
+    est_head_dim_1: 256
+    est_head_dim_2: 64
+    est_head_dropout_1: 0.32
+    est_head_dropout_2: 0.14
+    output_size: 1
+optimization:
+  epochs: 10 #number of epochs to train the model
+  initial_lr: 8.6013e-05 
+  peak_lr: 0.0004233 #peak learning rate (cosine schedule)
+  min_lr: 1.987e-05 
+  weight_decay: 0.0584 
+  warmup_div: 10 
+  grad_clipping: 1.0
+  beta_1: 0.81596
+  beta_2: 0.96962
+  freeze: true #whether to freeze the backbone model

@@ -1,0 +1,54 @@
+experiment:
+  name: ft_beipm_m
+  folder_path: models/
+  model_saving_mod: 50
+  tensorboard_logging: true
+  device: cuda
+  seed: 42
+data:
+  train_path: datasets/BeijingPM10Quality_csvs/Train
+  train_ratio: 0.9
+  batchsize: 128
+  columns_to_standardize:
+  - SO2
+  - NO2
+  - CO
+  - O3
+  - TEMP
+  - PRES
+  - DEWP
+  - RAIN
+  - WSPM
+  columns_to_drop:
+  - timestamp
+  - PM10
+  sequence_length: 24
+  threshold: false
+  threshold_value: 1.0
+  threshold_column: vxCG
+  target: PM10
+  scaling: true
+  pre_sequenced: true
+pretrained_backbone:
+  pretrained_model_path: models/pt_beipm_m/model_checkpoints/pretrain_600_epochs
+  pretrain_config_path: configs/beijing_pm10/pt_beipm_m.yaml
+head:
+  model_name: FinetuneHeadMlp
+  model_params:
+    input_size: 3072
+    est_head_dim_1: 256
+    est_head_dim_2: 64
+    est_head_dropout_1: 0.32
+    est_head_dropout_2: 0.14
+    output_size: 1
+optimization:
+  epochs: 300
+  initial_lr: 8.6013e-05
+  peak_lr: 0.001 #0.0004233
+  min_lr: 1.987e-05
+  weight_decay: 0.001 
+  warmup_div: 10
+  grad_clipping: 3.0
+  beta_1: 0.81596
+  beta_2: 0.96962
+  freeze: true

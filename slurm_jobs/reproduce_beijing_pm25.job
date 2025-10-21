@@ -1,0 +1,28 @@
+#!/bin/bash
+ 
+### Allocation of resources
+#SBATCH --job-name=reproduce_beijing_pm25
+#SBATCH --gres=gpu:1
+#SBATCH --cpus-per-task=20
+#SBATCH --time=168:00:00
+#SBATCH --error=job.%J.err
+#SBATCH --output=job.%J.out
+#----
+#SBATCH --partition=gpu
+ 
+module load conda
+ 
+conda activate basevenv # exchange with your environment
+
+# Ours
+python main.py --config_name configs/beijing_pm25/pt_beipm25.yaml --mode pretrain
+python main.py --config_name configs/beijing_pm25/ft_beipm25.yaml --mode finetune
+
+# Baseline (zero masking)
+python main.py --config_name configs/beijing_pm25/pt_beipm25_m.yaml --mode pretrain
+python main.py --config_name configs/beijing_pm25/ft_beipm25_m.yaml --mode finetune
+
+# Baseline (no pretraining)
+python main.py --config_name configs/beijing_pm25/bm_beipm25.yaml --mode finetune
+
+

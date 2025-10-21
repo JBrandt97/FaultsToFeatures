@@ -1,0 +1,39 @@
+#!/bin/bash
+ 
+### Allocation of resources
+#SBATCH --job-name=run_experiments
+#SBATCH --gres=gpu:1
+#SBATCH --cpus-per-task=20
+#SBATCH --time=24:00:00
+#SBATCH --error=job.%J.err
+#SBATCH --output=job.%J.out
+#----
+#SBATCH --partition=gpu
+ 
+module load conda
+ 
+conda activate basevenv # exchange with your environment
+
+cd experiments
+
+python experiment_fig_3.py
+
+python other_masks_experiment.py
+
+python failure_strength_experiment.py
+
+python model_size_experiment.py
+
+python bias_scaling_experiment.py
+
+python noise_scaling_experiment.py
+
+python seeding_experiment.py
+
+python beijing_pm10_sim.py
+
+python beijing_pm25_sim.py
+
+python coupled_errors_experiment.py
+
+python experiment_new_sensor_failures.py

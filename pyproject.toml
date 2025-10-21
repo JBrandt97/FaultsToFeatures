@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seip_package"
+version = "1.0"
+authors = [
+  { name="Jens U. Brandt", email="jens_uwe.brandt@th-koeln.de" },
+  { name="Noah C. Puetz" },
+  { name="Marcus Greiff" },
+  { name="Thomas Jonathan Lew" },
+  { name="John Subosits" },
+  { name="Marc Hilbert" },
+  { name="Thomas Bartz-Beielstein" },
+]
+description = "Code for the paper: From Faults to Features: Utilizing Sensor Faults to Learn Robust Representations"
+readme = "README.md"
+requires-python = ">=3.11.7"
+
+license = { file = "LICENSE" }
+
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

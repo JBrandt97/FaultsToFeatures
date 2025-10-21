@@ -1,0 +1,28 @@
+#!/bin/bash
+ 
+### Allocation of resources
+#SBATCH --job-name=reproduce_dmodel_scaling
+#SBATCH --gres=gpu:1
+#SBATCH --cpus-per-task=20
+#SBATCH --time=168:00:00
+#SBATCH --error=job.%J.err
+#SBATCH --output=job.%J.out
+#----
+#SBATCH --partition=gpu
+ 
+module load conda
+ 
+conda activate basevenv # exchange with your environment
+
+python main.py --config_name configs/d_model_test/revs_m_b_n_pt_d_model_32_d_ff_128.yaml --mode pretrain
+python main.py --config_name configs/d_model_test/revs_m_b_n_ft_d_model_32_d_ff_128.yaml --mode finetune
+
+python main.py --config_name configs/d_model_test/revs_m_b_n_pt_d_model_64_d_ff_256.yaml --mode pretrain
+python main.py --config_name configs/d_model_test/revs_m_b_n_ft_d_model_64_d_ff_256.yaml --mode finetune
+
+python main.py --config_name configs/d_model_test/revs_m_b_n_pt_d_model_128_d_ff_512.yaml --mode pretrain
+python main.py --config_name configs/d_model_test/revs_m_b_n_ft_d_model_128_d_ff_512.yaml --mode finetune
+
+python main.py --config_name configs/d_model_test/revs_m_b_n_pt_d_model_256_d_ff_1024.yaml --mode pretrain
+python main.py --config_name configs/d_model_test/revs_m_b_n_ft_d_model_256_d_ff_1024.yaml --mode finetune
+
