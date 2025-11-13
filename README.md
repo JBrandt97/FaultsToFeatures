@@ -1,6 +1,7 @@
 # From Faults to Features: Pretraining to Learn Robust Representations against Sensor Failures
 
 This repository contains the code to reproduce the results presented in the paper "From Faults to Features: Pretraining to Learn Robust Representations against Sensor Failures".
+Paper: https://openreview.net/forum?id=9aElHWiZ72
 
 ## Project Structure
 
@@ -106,7 +107,7 @@ Navigate to the root of the repository for all manual training commands. The mai
         python main.py --config_name configs/YOUR_FT_CONFIG.yaml --mode finetune
         ```
 
-3.  **Benchmark (Supervised Training without Pretraining):**
+3.  **Baseline (Supervised Training without Pretraining):**
     *   Ensure a pre-training config (to define encoder architecture) and a fine-tuning config exist.
     *   In the fine-tuning config, set `pretrained_model_path` to `null`.
     *   Run:
